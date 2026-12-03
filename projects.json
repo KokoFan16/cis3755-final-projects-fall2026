@@ -1,0 +1,220 @@
+{
+  "course": "CIS 3755 · Introduction to Information Visualization",
+  "term": "Fall 2026",
+  "school": "Temple University",
+  "projects": [
+    {
+      "slug": "septa-reach",
+      "title": "SEPTA Reach",
+      "question": "How far can you get on SEPTA in 10, 20, or 30 minutes from any point in Philadelphia?",
+      "blurb": "An isochrone map built from SEPTA GTFS data. Move the mouse to redraw travel-time contours live, click to set an origin and destination, and compare rail, subway, and bus reach.",
+      "members": [
+        "Matthew Demnicki",
+        "Aiden Scollon",
+        "Max Suc"
+      ],
+      "tags": [
+        "Transit & city",
+        "Maps"
+      ],
+      "demo": "https://washiil.github.io/dataviz",
+      "slides_src": "demnickimatthewthomas_343436_41894134_SEPTA Final Project.pptx",
+      "slides_pdf": "septa-reach.pdf",
+      "report": null
+    },
+    {
+      "slug": "bike-lane-divide",
+      "title": "Philadelphia's Bike Lane Divide",
+      "question": "How evenly is bicycle infrastructure distributed across Philadelphia, and does more lane mileage mean more protection from traffic?",
+      "blurb": "5,225 bike-network segments joined to 159 neighborhood boundaries from OpenDataPhilly. A choropleth of lane density with facility-type filters shows where coverage and separation diverge.",
+      "members": [
+        "Massimo Liberato",
+        "DeVonte Bollers"
+      ],
+      "tags": [
+        "Transit & city",
+        "Maps"
+      ],
+      "demo": "https://devontebollers.github.io/Philadelphia-Bike-Lane-Divide/",
+      "slides_src": "liberatomassimo_405315_41942400_Philadelphia Bike Lane Divide - Final Project (2).pptx",
+      "slides_pdf": "bike-lane.pdf",
+      "report": null
+    },
+    {
+      "slug": "so2-emissions-pa",
+      "title": "Sulfur Dioxide Emissions in PA",
+      "question": "Where and when are sulfur dioxide levels highest in Pennsylvania, and how have they changed?",
+      "blurb": "Continuous emission-monitoring data from the Pennsylvania open-data portal, made readable for residents with asthma, parents, and anyone who wants the trend without digging through the raw dataset.",
+      "members": [
+        "Justin Bradshaw",
+        "Marshall Bosworth",
+        "Alston Li"
+      ],
+      "tags": [
+        "Environment & outdoors"
+      ],
+      "demo": "https://termiina.github.io/Info-Vis/",
+      "slides_src": "bosworthmarshall_298904_41931292_3775_final_slides(1).pptx",
+      "slides_pdf": "so2.pdf",
+      "report": null
+    },
+    {
+      "slug": "built-to-last",
+      "title": "Built To Last",
+      "question": "What makes a Steam game stay popular for years instead of fading after launch?",
+      "blurb": "Player-count history, price history, genre tags, and Steam download traffic combined to find the features that go with long-term retention. Aimed at developers, publishers, and curious gamers.",
+      "members": [
+        "Daniel Catovic",
+        "Yastene Labani",
+        "Timmy Phung"
+      ],
+      "tags": [
+        "Games & culture"
+      ],
+      "demo": "https://danielcatovic.github.io/SteamBuiltToLastCis3755/",
+      "slides_src": "catovicdaniel_409969_41886521_BuiltToLastCIS3755.pptx",
+      "slides_pdf": "built-to-last.pdf",
+      "report": null
+    },
+    {
+      "slug": "protein-per-dollar",
+      "title": "How Much Protein Can Your Budget Buy?",
+      "question": "Which fast-food items near campus give the most protein per dollar?",
+      "blurb": "91 menu items from 10 chains around Temple, priced from each chain's app and matched to official nutrition pages. Set a budget and a calorie limit and the chart ranks the best value.",
+      "members": [
+        "Caleb Chung",
+        "Christopher Diu",
+        "Edwin Siaw"
+      ],
+      "tags": [
+        "Food & health"
+      ],
+      "demo": "https://mythicalhoppa.github.io/Best-Protein-For-Your-Budget/",
+      "slides_src": "chungcaleb_215260_41894786_How Much Protein Can $10 Buy_-1.pptx",
+      "slides_pdf": "protein.pdf",
+      "report": null
+    },
+    {
+      "slug": "vulnerability-age",
+      "title": "Vulnerability Age at Exploitation",
+      "question": "How old are vulnerabilities when attackers exploit them, and which should a small team patch first?",
+      "blurb": "1,023 entries from the CISA Known Exploited Vulnerabilities catalog joined with CVE publication dates and Metasploit module availability. Built for teams without an enterprise security budget.",
+      "members": [
+        "Kristy Lin",
+        "Nardos Moges",
+        "Oliver Tran"
+      ],
+      "tags": [
+        "Tech & careers"
+      ],
+      "demo": "https://oliveoillll.github.io/kev-vulnerability-age/",
+      "slides_src": "linkristy_194504_41913859_Final Project - CIS 3755.pptx",
+      "slides_pdf": "vuln-age.pdf",
+      "report": null
+    },
+    {
+      "slug": "cs-career-explorer",
+      "title": "CS Career Explorer",
+      "question": "Which computing careers should CIS students explore, weighing salary against projected growth and annual openings?",
+      "blurb": "Fifteen computing occupations from the Bureau of Labor Statistics projections. Switch metrics, weight your priorities with a slider, and compare careers with full keyboard and screen-reader support.",
+      "members": [
+        "Sofiia Petruczanis",
+        "Tony Yang"
+      ],
+      "tags": [
+        "Tech & careers"
+      ],
+      "demo": "https://smthsx.github.io/CS-Career-Explorer/",
+      "slides_src": "petruczanissofiia_413671_41941449_CS Career Explorer Presentation.pptx",
+      "slides_pdf": "cs-career.pdf",
+      "report": null
+    },
+    {
+      "slug": "leaf-to-cup",
+      "title": "From Leaf to Cup",
+      "question": "Where is tea grown, where does it go, and how is it made?",
+      "blurb": "FAOSTAT production figures (2010 to 2023), UN Comtrade trade flows, and curated processing notes, connected on a world map for tea beginners and casual drinkers.",
+      "members": [
+        "Bitna Kim",
+        "Sabiha Hossain"
+      ],
+      "tags": [
+        "Food & health",
+        "Maps"
+      ],
+      "demo": "https://saltchocolate7.github.io/From-Leaf-to-Cup/",
+      "slides_src": "kimbitna_400288_41912905_From Leaf to Cup_Bitna.pptx",
+      "slides_pdf_src": "hossainsabihat_267834_41914778_Leaf to Cup_Bitna_ Sabiha.pdf",
+      "report": null
+    },
+    {
+      "slug": "climbable-days",
+      "title": "Climbable Days",
+      "question": "How many good climbing days do America's classic crags get each month, and has that changed?",
+      "blurb": "Weather history at well-known climbing areas scored for rain, heat, and cold, so climbers planning a trip can pick the best crag and the best month to book.",
+      "members": [
+        "Syed Ali",
+        "Tyler Woodruff"
+      ],
+      "tags": [
+        "Environment & outdoors"
+      ],
+      "demo": "https://tomhanksinahadroncollider.github.io/Data-Visualization-Final/climbable-days/",
+      "slides_pdf_src": "woodrufftyler_337008_41936626_Climbable Days.pdf",
+      "report": null
+    },
+    {
+      "slug": "septa-vs-mta",
+      "title": "SEPTA vs MTA",
+      "question": "How does SEPTA compare with New York's MTA on ridership, spending, and the age of the equipment you ride?",
+      "blurb": "2024 daily ridership, agency expense reports, and National Transit Database metrics, set against the backdrop of a 45% funding cut to SEPTA.",
+      "members": [
+        "Brian Ervin",
+        "Joshua Ly"
+      ],
+      "tags": [
+        "Transit & city"
+      ],
+      "demo": null,
+      "slides_src": "lyjoshua_191829_41909405_SEPTA vs MTA(1).pptx",
+      "slides_pdf": "septa-vs-mta.pdf",
+      "report": null
+    },
+    {
+      "slug": "shift-to-streaming",
+      "title": "The Shift Towards Streaming",
+      "question": "How has the rise of household streaming changed the way films are released in theaters?",
+      "blurb": "Days from theatrical release to streaming for major films, plotted against box-office gross, in three linked D3 charts.",
+      "members": [
+        "Caleb Winward",
+        "Moses Kpardeh"
+      ],
+      "tags": [
+        "Games & culture"
+      ],
+      "demo": "demo/index.html",
+      "demo_src": "winwardcaleb_380264_41894296_CalebMosesFinalProj-1.html",
+      "slides_pdf_src": "winwardcaleb_380264_41894285_Caleb + Moses Final Project slides (1).pdf",
+      "report": null
+    },
+    {
+      "slug": "smash-mains-by-state",
+      "title": "Smash Ultimate Mains by State",
+      "question": "Which Super Smash Bros. Ultimate character does each state main, and how different are regions really?",
+      "blurb": "Tens of thousands of tournament results pulled from the start.gg API, counting each player once by their most-played character. A state map colored by the top main, with tooltips showing the local top five.",
+      "members": [
+        "Avenue Goldberg",
+        "Crissy Nguyen",
+        "Keith Winter"
+      ],
+      "tags": [
+        "Games & culture",
+        "Maps"
+      ],
+      "demo": null,
+      "slides_src": "goldbergavenue_297026_41891460_Final Presentation Info Vis.pptx",
+      "slides_pdf": "goldberg.pdf",
+      "report": null
+    }
+  ]
+}

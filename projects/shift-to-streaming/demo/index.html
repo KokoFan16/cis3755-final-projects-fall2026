@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Final Project</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <style>
+    body { font-family: sans-serif; margin: 24px; }
+    #label { margin: 14px 0 6px; font-size: 16px; font-weight: bold; }
+    .tooltip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 6px 9px; border-radius: 4px; font-size: 12px; opacity: 0; }
+    .axis-label { font-size: 12px; fill: #333; }
+    .small-text{ font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h2>The Shift to Streaming</h2>
+  <p class ="small-text">Caleb & Moses</p>
+  <button id="Graph1">Graph1</button>
+  <button id="Graph2">Graph2</button>
+  <button id="Graph3">Graph3</button>
+  <div id="label"></div>
+  <div id="chart"></div>
+  <div class="tooltip" id="tip"></div>
+
+  <script>
+    const titleCSV = `MOVIE,DAYS TO STREAMING
+    Jurassic World,130
+    Finding Dory,229
+    Star Wars: The Last Jedi,193
+    Black Panther,200
+    Avengers: Endgame,200
+    Bad Boys for Life,74
+    Spider-Man: No Way Home,210
+    Top Gun: Maverick,209
+    Barbie,147
+    Inside Out 2,103
+    A Minecraft Movie,77`;
+
+    const grossCSV = `MOVIE,DAYS TO STREAMING,Gross (millions)
+    Jurassic World,130,$652
+    Finding Dory,229,$486
+    Star Wars: The Last Jedi,193,$620
+    Black Panther,200,$700
+    Avengers: Endgame,200,$858
+    Bad Boys for Life,74,$204
+    Spider-Man: No Way Home,210,$804
+    Top Gun: Maverick,209,$718
+    Barbie,147,$636
+    Inside Out 2,103,$652
+    A Minecraft Movie,77,$424`;
+
+    const yearCSV = `YEAR,AVG DAYS TO STREAMING
+    2015,277.9
+    2016,194.8
+    2017,93.6
+    2018,224.9
+    2019,119.3
+    2020,234
+    2021,155.6
+    2022,104.2
+    2023,135.8
+    2024,104.9
+    2025,108`;
+
+    const titleData = d3.csvParse(titleCSV, d => ({ movie: d.MOVIE, days: +d["DAYS TO STREAMING"] }));
+    const grossData = d3.csvParse(grossCSV, d => ({
+      movie: d.MOVIE,
+      days: +d["DAYS TO STREAMING"],
+      gross: +d["Gross (millions)"].replace(/[$,]/g, "")
+    }));
+    const yearData = d3.csvParse(yearCSV, d => ({ year: +d.YEAR, avg: +d["AVG DAYS TO STREAMING"] }));
+
+    const margin = { top: 20, right: 30, bottom: 110, left: 70 };
+    const width = 900, height = 500;
+    const iw = width - margin.left - margin.right;
+    const ih = height - margin.top - margin.bottom;
+    const tip = d3.select("#tip");
+
+    function showTip(event, html) {
+      tip.html(html).style("opacity", 1)
+         .style("left", (event.pageX + 12) + "px")
+         .style("top", (event.pageY - 28) + "px");
+    }
+    const hideTip = () => tip.style("opacity", 0);
+
+    function setup(labelText, btnId) {
+        d3.selectAll("button").classed("active", false);
+        d3.select("#" + btnId).classed("active", true);
+        d3.select("#label").text(labelText);
+        d3.select("#chart").selectAll("*").remove();
+        const svg = d3.select("#chart")
+            .append("svg")
+            .attr("width", width)
+            .attr("height", height);
+        return svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+    }
+
+    function axisLabels(g, xAx, yAx) {
+      g.append("text").attr("class", "axis-label").attr("x", iw / 2).attr("y", ih + margin.bottom-1)
+        .attr("text-anchor", "middle").text(xAx);
+      g.append("text").attr("class", "axis-label").attr("transform", "rotate(-90)")
+        .attr("x", -ih / 2).attr("y", -margin.left + 18).attr("text-anchor", "middle").text(yAx);
+    }
+
+    function graph1() {
+        const g = setup("Days to Streaming by Movie", "Graph1");
+        const x = d3.scaleBand()
+            .domain(titleData.map(d => d.movie))
+            .range([0, iw])
+            .padding(0.2);
+        const y = d3.scaleLinear()
+            .domain([0, d3.max(titleData, d => d.days) * 1.1])
+            .range([ih, 0]);
+
+        g.append("g").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x))
+            .selectAll("text")
+            .attr("transform", "rotate(-40)")
+            .style("text-anchor", "end");
+        g.append("g")
+            .call(d3.axisLeft(y));
+
+        g.selectAll("rect")
+            .data(titleData).join("rect")
+            .attr("x", d => x(d.movie)).attr("width", x.bandwidth())
+            .attr("y", ih).attr("height", 0).attr("fill", "steelblue")
+            .on("mousemove", (e, d) => showTip(e, `<b>${d.movie}</b><br>${d.days} days`))
+            .on("mouseout", hideTip)
+            .transition().duration(700)
+            .attr("y", d => y(d.days)).attr("height", d => ih - y(d.days));
+
+        g.selectAll(".val").data(titleData).join("text").attr("class", "val")
+            .attr("x", d => x(d.movie) + x.bandwidth() / 2).attr("y", d => y(d.days) - 5)
+            .attr("text-anchor", "middle").attr("font-size", 11).text(d => d.days);
+
+        axisLabels(g, "Movie", "Days to Streaming");
+    }
+
+    function graph2() {
+        const g = setup("Days to Streaming vs. Gross (millions)", "Graph2");
+        const x = d3.scaleLinear()
+            .domain([0, d3.max(grossData, d => d.days) * 1.1])
+            .range([0, iw]);
+        const y = d3.scaleLinear()
+            .domain([0, d3.max(grossData, d => d.gross) * 1.1])
+            .range([ih, 0]);
+
+        g.append("g").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x));
+        g.append("g").call(d3.axisLeft(y).tickFormat(d => "$" + d));
+
+        g.selectAll("circle").data(grossData).join("circle")
+            .attr("cx", d => x(d.days))
+            .attr("cy", d => y(d.gross))
+            .attr("r", 0).attr("fill", "tomato")
+            .attr("opacity", 0.8)
+            .on("mousemove", (e, d) => showTip(e, `<b>${d.movie}</b><br>${d.days} days<br>$${d.gross}M`))
+            .on("mouseout", hideTip)
+            .transition()
+            .duration(700).attr("r", 8);
+
+        g.selectAll(".pt").data(grossData).join("text").attr("class", "pt")
+            .attr("x", d => x(d.days) + 11)
+            .attr("y", d => y(d.gross) + 4)
+            
+        axisLabels(g, "Days to Streaming", "Gross (millions of $)");
+    }
+
+    function graph3() {
+        const g = setup("Average Days to Streaming by Year", "Graph3");
+        const x = d3.scaleLinear().domain(d3.extent(yearData, d => d.year)).range([0, iw]);
+        const y = d3.scaleLinear().domain([0, d3.max(yearData, d => d.avg) * 1.1]).nice().range([ih, 0]);
+
+        g.append("g").attr("transform", `translate(0,${ih})`)
+            .call(d3.axisBottom(x)
+            .tickFormat(d3.format("d"))
+            .ticks(yearData.length));
+        g.append("g").call(d3.axisLeft(y));
+
+        const line = d3.line()
+            .x(d => x(d.year)).y(d => y(d.avg));
+        const path = g.append("path")
+            .datum(yearData)
+            .attr("fill", "none")
+            .attr("stroke", "seagreen")
+            .attr("stroke-width", 2.5)
+            .attr("d", line);
+        const len = path.node().getTotalLength();
+        path.attr("stroke-dasharray", len)
+            .attr("stroke-dashoffset", len)
+            .transition()
+            .duration(1000).attr("stroke-dashoffset", 0);
+
+        g.selectAll("circle")
+            .data(yearData)
+            .join("circle")
+            .attr("cx", d => x(d.year)).attr("cy", d => y(d.avg)).attr("r", 5).attr("fill", "seagreen")
+            .on("mousemove", (e, d) => showTip(e, `<b>${d.year}</b><br>${d.avg} avg days`))
+            .on("mouseout", hideTip);
+
+        axisLabels(g, "Year", "Average Days to Streaming");
+    }
+
+    d3.select("#Graph1").on("click", graph1);
+    d3.select("#Graph2").on("click", graph2);
+    d3.select("#Graph3").on("click", graph3);
+
+    graph1(); // show the first chart on load
+  </script>
+</body>
+</html>
